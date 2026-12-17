@@ -55,7 +55,8 @@ Provides:	%{name}-devel = %{version}-%{release}
 	--disable-static
 
 %build
-%make_build PYTHON=%{__python}
+# Autoreconf no longer substitutes @GREP@, so the code generator's recipe is empty.
+%make_build PYTHON=%{__python} GREP=/usr/bin/grep
 
 %install
 %make_install
