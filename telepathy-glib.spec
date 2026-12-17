@@ -50,6 +50,8 @@ Provides:	%{name}-devel = %{version}-%{release}
 
 %prep
 %autosetup -p0
+# Clang rejects GLib destroy callbacks whose pointer types do not match.
+export CFLAGS="%{optflags} -Wno-incompatible-function-pointer-types"
 %configure \
 	--enable-vala-bindings \
 	--disable-static
